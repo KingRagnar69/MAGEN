@@ -2,16 +2,18 @@ pipeline {
     agent any
 
     stages {
-        stage('Checkout') {
+        stage('Checkout Verification') {
             steps {
-                echo 'Checking out Magen Frontend'
+                echo 'Jenkins successfully loaded Magen repository!'
             }
         }
 
         stage('Install Dependencies') {
             steps {
                 dir('frontend') {
-                    bat 'npm ci'
+                    sh 'node --version'
+                    sh 'npm --version'
+                    sh 'npm ci'
                 }
             }
         }
@@ -19,7 +21,7 @@ pipeline {
         stage('Build Frontend') {
             steps {
                 dir('frontend') {
-                    bat 'npm run build'
+                    sh 'npm run build'
                 }
             }
         }
