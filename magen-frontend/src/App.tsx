@@ -47,10 +47,8 @@ type Page = "dashboard" | "instance" | "characters" | "manga";
 const DEFAULT_NEGATIVE_PROMPT =
     "blurry, low quality, bad anatomy, extra fingers, deformed hands, duplicate characters";
 
-async function api<T>(
-    path: string,
-    options?: RequestInit
-): Promise<T> {
+async function api<T>(path: string,
+    options?: RequestInit): Promise<T> {
     const response = await fetch(`${API_BASE}${path}`, {
         ...options,
         headers: {
