@@ -24,7 +24,7 @@ pipeline {
 
         stage('Build Frontend') {
             steps {
-                dir('frontend') {
+                dir('magen-frontend')
                     sh 'npm run build'
                 }
             }
