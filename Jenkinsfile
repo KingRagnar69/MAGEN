@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -14,7 +15,7 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                dir('frontend') {
+                dir('magen-frontend') {
                     sh 'node --version'
                     sh 'npm --version'
                     sh 'npm ci'
@@ -24,7 +25,7 @@ pipeline {
 
         stage('Build Frontend') {
             steps {
-                dir('magen-frontend')
+                dir('magen-frontend') {
                     sh 'npm run build'
                 }
             }
