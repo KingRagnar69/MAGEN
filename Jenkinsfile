@@ -1,10 +1,14 @@
 pipeline {
     agent any
 
+    tools {
+        nodejs 'NodeJS'
+    }
+
     stages {
-        stage('Checkout Verification') {
+        stage('Checkout') {
             steps {
-                echo 'Jenkins successfully loaded Magen repository!'
+                echo 'Magen Frontend Checkout Successful'
             }
         }
 
